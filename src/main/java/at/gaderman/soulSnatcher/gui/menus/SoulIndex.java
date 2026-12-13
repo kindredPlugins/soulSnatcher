@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+//TODO: 26.4 introduced line wraps for lore, all item descriptions need to be tightened up in order to match new wraps
 public class SoulIndex extends ActionInventory {
 
     public SoulIndex() {

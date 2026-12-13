@@ -139,7 +139,7 @@ public class ZombifiedPiglinSoulType extends ConfigHoldingSoulType {
 
                 final LivingEntity carrier = carrier();
                 carrier.getScheduler().runAtFixedRate(SoulSnatcher.getPlugin(), task -> {
-                    if (!carrier.isValid()) {
+                    if (!carrier.isValid() || marked == null) {
                         resetMark();
                         task.cancel();
                         return;
