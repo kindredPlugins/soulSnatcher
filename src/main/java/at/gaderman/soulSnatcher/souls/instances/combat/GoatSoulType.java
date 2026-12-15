@@ -1,6 +1,8 @@
 package at.gaderman.soulSnatcher.souls.instances.combat;
 
+import at.gaderman.soulSnatcher.SoulSnatcher;
 import at.gaderman.soulSnatcher.config.ConfigOption;
+import at.gaderman.soulSnatcher.mobGoals.ability.GoatRamGoal;
 import at.gaderman.soulSnatcher.souls.SoulInstance;
 import at.gaderman.soulSnatcher.souls.SoulType;
 import at.gaderman.soulSnatcher.souls.config.ConfigHoldingSoulType;
@@ -10,12 +12,14 @@ import com.google.auto.service.AutoService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.util.Vector;
@@ -76,8 +80,8 @@ public class GoatSoulType extends ConfigHoldingSoulType {
     private static final String RAM_DAMAGE_CONFIG_ID = "ram_damage";
 
     private final ConfigOption<Integer> ramCooldown = configOption(RAM_COOLDOWN_CONFIG_ID, 6000, FileConfiguration::getInt, value -> Math.max(value, 0), this::fromMillisToSeconds);
-    private final ConfigOption<Double> ramStrength = configOption(RAM_STRENGTH_CONFIG_ID, 8.0, FileConfiguration::getDouble, value -> Math.max(value, 0));
-    private final ConfigOption<Double> ramThroughStrength = configOption(RAM_STRENGTH_CONFIG_ID, 3.0, FileConfiguration::getDouble, value -> Math.max(value, 0));
+    private final ConfigOption<Double> ramStrength = configOption(RAM_STRENGTH_CONFIG_ID, 3.3, FileConfiguration::getDouble, value -> Math.max(value, 0));
+    private final ConfigOption<Double> ramThroughStrength = configOption(RAM_THROUGH_STRENGTH_CONFIG_ID, 2.5, FileConfiguration::getDouble, value -> Math.max(value, 0));
     private final ConfigOption<Double> ramDamage = configOption(RAM_DAMAGE_CONFIG_ID, 1.3, FileConfiguration::getDouble, value -> Math.max(value, 0));
 
     @Override
@@ -97,25 +101,33 @@ public class GoatSoulType extends ConfigHoldingSoulType {
 
         protected GoatSoulInstance(LivingEntity carrier, GoatSoulType soulType) {
             super(carrier, soulType);
+
+            if (carrier instanceof Mob mob)
+                Bukkit.getMobGoals().addGoal(mob, 0, new GoatRamGoal(mob, this));
         }
 
         @Override
         public void onDamageDealt(LivingEntity carrier, LivingEntity target, EntityDamageByEntityEvent event) {
+            if (!(carrier instanceof Player player)) return;
             if (event.getDamageSource().isIndirect() || !carrier.isOnGround()) return;
-            if (carrier instanceof Player player && !player.isSprinting()) return;
+            if (!player.isSprinting()) return;
             if (System.currentTimeMillis() - lastRamTime < soulType().ramCooldown.cached()) return;
 
             lastRamTime = System.currentTimeMillis();
+            event.setDamage(event.getDamage() * soulType().ramDamage.cached());
 
+            carrier.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> performRam(carrier, target),
+                    null, 1);
+        }
+
+        public void performRam(LivingEntity carrier, LivingEntity target) {
             double resFactor = 0;
             var kbRes = target.getAttribute(Attribute.KNOCKBACK_RESISTANCE);
             if (kbRes != null) resFactor = Math.clamp(kbRes.getValue(), 0, 1);
 
-            Vector direction = carrier.getLocation().getDirection().normalize().multiply(1 - resFactor);
+            Vector direction = target.getLocation().subtract(carrier.getLocation()).toVector().normalize().multiply(1 - resFactor).setY(0);
 
-            target.setVelocity(target.getVelocity().add(direction.clone()
-                    .multiply(soulType().ramStrength.cached()).setY(1.5)));
-            event.setDamage(event.getDamage() * soulType().ramDamage.cached());
+            target.setVelocity(direction.clone().multiply(soulType().ramStrength.cached()).setY(0.6));
 
             carrier.setVelocity(carrier.getVelocity().add(direction.clone()
                     .multiply(soulType().ramThroughStrength.cached()).setY(0.2)));
