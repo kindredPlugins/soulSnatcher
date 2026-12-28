@@ -118,6 +118,8 @@ public class GoatSoulType extends ConfigHoldingSoulType {
 
             carrier.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> performRam(carrier, target),
                     null, 1);
+
+            //TODO: recharge sound/effect for player
         }
 
         public void performRam(LivingEntity carrier, LivingEntity target) {
