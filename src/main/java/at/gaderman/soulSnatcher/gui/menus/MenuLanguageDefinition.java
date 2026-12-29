@@ -28,20 +28,22 @@ public class MenuLanguageDefinition extends LanguageGroupDefinition {
     public static final LanguageKey RELEASING_SOULS_DESCRIPTION = registerKey(GAMEPLAY_INFO_PREFIX + "releasing_souls_description",
             Component.text("After slaying a mob a ")
                     .append(Component.text("soul ", NamedTextColor.BLUE)),
-            Component.text("is released and added to your pool."));
+            Component.text("is released and added to"),
+            Component.text("your pool."));
 
     public static final LanguageKey INFUSION = registerKey(GAMEPLAY_INFO_PREFIX + "infusion",
             "Infusion");
     public static final LanguageKey INFUSION_DESCRIPTION = registerKey(GAMEPLAY_INFO_PREFIX + "infusion_description",
-            Component.text("Nearby spawned mobs take a ")
-                    .append(Component.text("soul ", NamedTextColor.BLUE)),
-            Component.text("from your pool and ")
+            Component.text("Nearby spawned mobs take a "),
+            Component.text("soul ", NamedTextColor.BLUE)
+                    .append(Component.text("from your pool and ", NamedTextColor.WHITE))
                     .append(Component.text("infuse", NamedTextColor.YELLOW))
                     .append(Component.text(".", NamedTextColor.WHITE)),
-            Component.text("They gain additional mechanics based"),
-            Component.text("on the ")
+            Component.text("They gain additional mechanics"),
+            Component.text("based on the ")
                     .append(Component.text("soul ", NamedTextColor.BLUE))
-                    .append(Component.text("they infused with.", NamedTextColor.WHITE))
+                    .append(Component.text("they infused", NamedTextColor.WHITE)),
+            Component.text("with.")
     );
 
     public static final LanguageKey BINDING = registerKey(GAMEPLAY_INFO_PREFIX + "binding",
@@ -51,11 +53,13 @@ public class MenuLanguageDefinition extends LanguageGroupDefinition {
                     .append(Component.text("infused ", NamedTextColor.YELLOW)),
             Component.text("mob, their infused ")
                     .append(Component.text("soul ", NamedTextColor.BLUE))
-                    .append(Component.text("will be offered.", NamedTextColor.WHITE)),
-            Component.text("Such ")
+                    .append(Component.text("will", NamedTextColor.WHITE)),
+            Component.text("be offered."),
+            Component.text("Such a ")
                     .append(Component.text("soul ", NamedTextColor.BLUE))
-                    .append(Component.text("can be absorbed to gain", NamedTextColor.WHITE)),
-            Component.text("additional mechanics for yourself.")
+                    .append(Component.text("can be", NamedTextColor.WHITE)),
+            Component.text("absorbed to gain additional"),
+            Component.text("mechanics for yourself.")
     );
 
     public static final LanguageKey VIAL = registerKey(GAMEPLAY_INFO_PREFIX + "vial",

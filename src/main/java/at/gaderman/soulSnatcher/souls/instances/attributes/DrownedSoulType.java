@@ -64,7 +64,8 @@ public class DrownedSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("Boosts water movement and oxygen by default."),
+                Component.text("Boosts water movement"),
+                Component.text("oxygen by default."),
                 Component.text("When entering water, enter a "),
                 Component.text("Water State ", TextColor.color(0x5e6e92))
                         .append(Component.text("which grants ", NamedTextColor.WHITE)),

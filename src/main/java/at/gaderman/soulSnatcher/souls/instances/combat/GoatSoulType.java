@@ -8,11 +8,14 @@ import at.gaderman.soulSnatcher.souls.SoulType;
 import at.gaderman.soulSnatcher.souls.config.ConfigHoldingSoulType;
 import at.gaderman.soulSnatcher.souls.instances.SoulCategory;
 import at.gaderman.soulSnatcher.souls.triggers.damage.OnDamageDealtTrigger;
+import at.gaderman.soulSnatcher.utils.ParticleUtils;
 import com.google.auto.service.AutoService;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
@@ -22,6 +25,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -99,12 +103,17 @@ public class GoatSoulType extends ConfigHoldingSoulType {
 
     public static class GoatSoulInstance extends SoulInstance<GoatSoulType> implements OnDamageDealtTrigger {
         private long lastRamTime;
+        private ScheduledTask notifyRamReadyTask;
 
         protected GoatSoulInstance(LivingEntity carrier, GoatSoulType soulType) {
             super(carrier, soulType);
 
             if (carrier instanceof Mob mob)
                 Bukkit.getMobGoals().addGoal(mob, 0, new GoatRamGoal(mob, this));
+            else {
+                lastRamTime = System.currentTimeMillis();
+                notifyRamReadyTask();
+            }
         }
 
         @Override
@@ -115,12 +124,12 @@ public class GoatSoulType extends ConfigHoldingSoulType {
             if (System.currentTimeMillis() - lastRamTime < soulType().ramCooldown.cached()) return;
 
             lastRamTime = System.currentTimeMillis();
+            notifyRamReadyTask();
+
             event.setDamage(event.getDamage() * soulType().ramDamage.cached());
 
             carrier.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> performRam(carrier, target),
                     null, 1);
-
-            //TODO: recharge sound/effect for player
         }
 
         public void performRam(LivingEntity carrier, LivingEntity target) {
@@ -142,6 +151,31 @@ public class GoatSoulType extends ConfigHoldingSoulType {
                     .count(1)
                     .receivers(24)
                     .spawn();
+        }
+
+        private void notifyRamReadyTask() {
+            if (notifyRamReadyTask != null) return;
+            if (!(carrier() instanceof Player player)) return;
+
+            notifyRamReadyTask = player.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> {
+                player.playSound(player, Sound.ENTITY_GOAT_AMBIENT, 1f, 1.2f);
+
+                ParticleUtils.withOldSpeed(Particle.ITEM.builder(), 0.1).location(player.getEyeLocation())
+                        .count(30)
+                        .offset(0.4, 0.2, 0.4)
+                        .data(ItemStack.of(Material.GOAT_HORN))
+                        .receivers(player)
+                        .spawn();
+                notifyRamReadyTask = null;
+            }, null, (int) (soulType().ramCooldown.cached() / 1000.0 * 20));
+        }
+
+        @Override
+        protected void cleanUp() {
+            super.cleanUp();
+
+            if (notifyRamReadyTask != null)
+                notifyRamReadyTask.cancel();
         }
     }
 }

@@ -1,5 +1,6 @@
 package at.gaderman.soulSnatcher.souls;
 
+import at.gaderman.soulSnatcher.compatibility.versioning.VersionedEntityEvent;
 import at.gaderman.soulSnatcher.souls.triggers.action.*;
 import at.gaderman.soulSnatcher.souls.triggers.damage.OnDamageDealtTrigger;
 import at.gaderman.soulSnatcher.souls.triggers.damage.OnDamageReceivedTrigger;
@@ -14,6 +15,7 @@ import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
 import io.papermc.paper.event.player.PlayerStopUsingItemEvent;
 import org.bukkit.damage.DamageSource;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -297,7 +299,7 @@ public class TriggerListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onEntityPotionEffect(EntityPotionEffectEvent event) {
-        LivingEntity entity = event.getEntity();
+        if(!(VersionedEntityEvent.getEntity(event) instanceof LivingEntity entity)) return;
 
         List<SoulInstance<?>> souls = SoulType.getCarriedSouls(entity);
         souls.stream()

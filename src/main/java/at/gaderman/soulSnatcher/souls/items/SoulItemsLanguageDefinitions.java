@@ -44,7 +44,8 @@ public class SoulItemsLanguageDefinitions extends LanguageGroupDefinition {
     public static final LanguageKey EMPTY_VIAL_TITLE = registerKey(VIAL_PREFIX + "empty_title",
             "Empty Soul Vial");
     public static final LanguageKey EMPTY_VIAL_DESCRIPTION = registerKey(VIAL_PREFIX + "empty_description",
-            Component.text("Interact with an released soul to capture it.", NamedTextColor.GRAY),
+            Component.text("Interact with an released soul", NamedTextColor.GRAY),
+            Component.text("to capture it.", NamedTextColor.GRAY),
             Component.text("Can later be released again.", NamedTextColor.GRAY));
     public static final LanguageKey FILLED_VIAL_PREFIX = registerKey(VIAL_PREFIX + "filled_prefix",
             "Soul Vial ✦ ");

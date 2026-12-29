@@ -61,7 +61,8 @@ public class IronGolemSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("Grants knockback resistance."),
-                Component.text("Non-crit melee attacks throw targets in the air.")
+                Component.text("Non-crit melee attacks throw"),
+                Component.text("targets in the air.")
         );
     }
 
