@@ -1,6 +1,5 @@
 package at.gaderman.soulSnatcher.souls.instances.utility.event;
 
-import at.gaderman.soulSnatcher.SoulSnatcher;
 import at.gaderman.soulSnatcher.config.ConfigOption;
 import at.gaderman.soulSnatcher.mobGoals.ability.SnowballThrowGoal;
 import at.gaderman.soulSnatcher.souls.SoulInstance;
@@ -9,7 +8,6 @@ import at.gaderman.soulSnatcher.souls.config.ConfigHoldingSoulType;
 import at.gaderman.soulSnatcher.souls.instances.SoulCategory;
 import at.gaderman.soulSnatcher.souls.triggers.projectiles.OnEntityLaunchProjectileTrigger;
 import com.google.auto.service.AutoService;
-import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;

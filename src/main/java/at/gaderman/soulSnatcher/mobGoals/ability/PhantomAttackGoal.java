@@ -3,7 +3,6 @@ package at.gaderman.soulSnatcher.mobGoals.ability;
 import at.gaderman.soulSnatcher.SoulSnatcher;
 import at.gaderman.soulSnatcher.souls.instances.movement.PhantomSoulType;
 import com.destroystokyo.paper.entity.ai.GoalKey;
-import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;

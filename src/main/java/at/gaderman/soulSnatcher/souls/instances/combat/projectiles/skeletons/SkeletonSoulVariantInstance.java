@@ -13,7 +13,6 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 
 public class SkeletonSoulVariantInstance extends SoulInstance<SoulType> implements OnEntityLaunchProjectileTrigger, OnProjectileHitTrigger {
     private final Options options;
