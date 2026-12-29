@@ -26,7 +26,7 @@ public class LanguageManager {
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     private static boolean registered;
-    public static boolean upToDate;
+    private static boolean upToDate;
 
     private LanguageManager() {
         setUp();
@@ -34,6 +34,10 @@ public class LanguageManager {
 
     public static boolean isRegistered() {
         return registered;
+    }
+
+    public static boolean isUpToDate() {
+        return upToDate;
     }
 
     private void setUp() {
@@ -55,6 +59,7 @@ public class LanguageManager {
 
         int oldVersion = config.getInt("version", 1);
         upToDate = (oldVersion == VERSION);
+        config.set("version", VERSION);
 
         List<LanguageKeyHolder> keyHolders = new ArrayList<>();
 

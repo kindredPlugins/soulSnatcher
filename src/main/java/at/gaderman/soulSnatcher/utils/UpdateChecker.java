@@ -1,5 +1,7 @@
 package at.gaderman.soulSnatcher.utils;
 
+import at.gaderman.soulSnatcher.SoulSnatcher;
+import at.gaderman.soulSnatcher.config.lang.LanguageManager;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -7,7 +9,14 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.net.URI;
@@ -16,7 +25,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-public class UpdateChecker {
+public class UpdateChecker implements Listener {
 
     private static final String PROJECT_ID = "soulSnatcher";
     private static final String MODRINTH_API = "https://api.modrinth.com/v2";
@@ -24,9 +33,15 @@ public class UpdateChecker {
     private final JavaPlugin plugin;
     private final String currentVersion;
 
+    public boolean isOutdated = false;
+    private String latestVersion;
+    private String projectUrl;
+
     public UpdateChecker(JavaPlugin plugin) {
         this.plugin = plugin;
         this.currentVersion = plugin.getDescription().getVersion();
+
+        Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
     /**
@@ -74,12 +89,12 @@ public class UpdateChecker {
                 }
 
                 JsonObject latest = versions.get(0).getAsJsonObject();
-                String latestVersion = latest.get("version_number").getAsString();
-                String projectUrl = "https://modrinth.com/plugin/" + PROJECT_ID;
+                this.latestVersion = latest.get("version_number").getAsString();
+                this.projectUrl = "https://modrinth.com/plugin/" + PROJECT_ID;
 
                 if (isNewer(latestVersion, currentVersion)) {
-                    Bukkit.getGlobalRegionScheduler().run(plugin, _ ->
-                            notifyOps(latestVersion, projectUrl));
+                    isOutdated = true;
+                    plugin.getLogger().warning("New version available: " + latestVersion + " (running " + currentVersion + ") - " + projectUrl);
                 } else {
                     plugin.getLogger().info("[UpdateChecker] Plugin is up to date (" + currentVersion + ")");
                 }
@@ -88,30 +103,6 @@ public class UpdateChecker {
                 plugin.getLogger().warning("[UpdateChecker] Update check failed: " + e.getMessage());
             }
         });
-    }
-
-    /**
-     * Sends a clickable update notification to all online ops.
-     */
-    private void notifyOps(String latestVersion, String projectUrl) {
-        Component message = Component.text()
-                .append(Component.text("[" + plugin.getName() + "] ", NamedTextColor.GOLD))
-                .append(Component.text("A new version is available! ", NamedTextColor.YELLOW))
-                .append(Component.text(currentVersion, NamedTextColor.RED))
-                .append(Component.text(" → ", NamedTextColor.GRAY))
-                .append(Component.text(latestVersion, NamedTextColor.GREEN))
-                .append(Component.text(" | ", NamedTextColor.GRAY))
-                .append(Component.text("[Download]", NamedTextColor.AQUA)
-                        .clickEvent(ClickEvent.openUrl(projectUrl)))
-                .build();
-
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.isOp()) {
-                player.sendMessage(message);
-            }
-        }
-        plugin.getLogger().warning("New version available: " + latestVersion
-                + " (running " + currentVersion + ") - " + projectUrl);
     }
 
     /**
@@ -143,5 +134,64 @@ public class UpdateChecker {
             }
         }
         return nums;
+    }
+
+    private static final NamespacedKey ACKNOWLEDGED_NEW_VERSION = new NamespacedKey(SoulSnatcher.getPlugin(), "new_version_acknowledged");
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+
+        if (player.isOp() && isOutdated) {
+            PersistentDataContainer pdc = player.getPersistentDataContainer();
+            String acknowledgedVersion = pdc.getOrDefault(ACKNOWLEDGED_NEW_VERSION, PersistentDataType.STRING, "");
+
+            if (!acknowledgedVersion.equals(latestVersion)) {
+                player.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> notifyPlayer(player), null, 80);
+            }
+        }
+
+        if(player.isOp() && !LanguageManager.isUpToDate()){
+            Component notifyMessage = Component.text()
+                    .append(Component.text("[" + plugin.getName() + "] ", NamedTextColor.GOLD))
+                    .append(Component.text("The language system has been changed. If you are running default English " +
+                            "settings you can easily delete the lang file. Otherwise refer to the latest changelogs."))
+                    .build();
+
+            player.getScheduler().runDelayed(SoulSnatcher.getPlugin(), _ -> {
+                player.sendMessage(notifyMessage);
+                player.playSound(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1.3f);
+            }, null, 100);
+        }
+    }
+
+    /**
+     * Sends a clickable update notification to all online ops.
+     */
+    private void notifyPlayer(Player player) {
+        SoulSnatcher plugin = SoulSnatcher.getPlugin();
+        String currentVersion = plugin.getDescription().getVersion();
+
+        Component message = Component.text()
+                .append(Component.text("[" + plugin.getName() + "] ", NamedTextColor.GOLD))
+                .append(Component.text("A new version is available! ", NamedTextColor.YELLOW))
+                .append(Component.text(currentVersion, NamedTextColor.RED))
+                .append(Component.text(" → ", NamedTextColor.GRAY))
+                .append(Component.text(latestVersion, NamedTextColor.GREEN))
+                .append(Component.text(" | ", NamedTextColor.GRAY))
+                .append(Component.text("[Download]", NamedTextColor.AQUA)
+                        .clickEvent(ClickEvent.openUrl(projectUrl + "/versions")))
+                .append(Component.text(" [Acknowledge]", NamedTextColor.GREEN))
+                .clickEvent(ClickEvent.callback(_ -> {
+                    PersistentDataContainer pdc = player.getPersistentDataContainer();
+                    pdc.set(ACKNOWLEDGED_NEW_VERSION, PersistentDataType.STRING, latestVersion);
+                    player.playSound(player, Sound.BLOCK_LEVER_CLICK, 1, 1);
+                    player.sendMessage(Component.text("You will not be notified of this version anymore", NamedTextColor.GRAY));
+                }))
+                .build();
+
+
+        player.sendMessage(message);
+        player.playSound(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
     }
 }
