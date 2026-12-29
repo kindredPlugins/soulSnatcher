@@ -72,7 +72,9 @@ public class SoulListener implements Listener {
 
         if (!(event.getEntity() instanceof Mob mob)) return;
         if (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.NATURAL && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.SPAWNER_EGG
-                && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.TRIAL_SPAWNER && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.RAID)
+                && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.TRIAL_SPAWNER && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.RAID
+                && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.BUILD_IRONGOLEM && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.BUILD_SNOWMAN
+                && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.BUILD_COPPERGOLEM)
             return;
 
         boolean isRaidSpawn = event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.RAID;

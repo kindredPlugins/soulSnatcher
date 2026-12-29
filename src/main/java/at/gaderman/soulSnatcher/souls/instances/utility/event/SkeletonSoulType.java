@@ -18,6 +18,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.player.PlayerItemDamageEvent;
+import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.jetbrains.annotations.NotNull;
@@ -112,6 +113,29 @@ public class SkeletonSoulType extends SoulType {
 
             if(!player.getGameMode().isInvulnerable()) {
                 player.getScheduler().run(SoulSnatcher.getPlugin(), _ -> {
+                    //another plugin is pulling shenanigans
+                    if(arrowIndex == -1){
+                        AbstractArrow fakeArrow = player.getWorld().spawn(player.getLocation(), Arrow.class, arrow -> {
+                            arrow.setInvisible(true);
+                            arrow.setItemStack(consumed);
+                        });
+                        Item dropped = player.getWorld().dropItem(player.getLocation(), consumed, item -> {
+                            item.setOwner(player.getUniqueId());
+                            item.setPickupDelay(1);
+                        });
+
+                        PlayerPickupArrowEvent pickUp = new PlayerPickupArrowEvent(player, dropped, fakeArrow);
+                        pickUp.callEvent();
+
+                        if(pickUp.isCancelled()){
+                            dropped.remove();
+                            return ;
+                        }
+
+                        fakeArrow.remove();
+                        return;
+                    }
+
                     ItemStack itemAtIndex = inv.getItem(arrowIndex);
                     if(inv.getItemInMainHand().getEnchantmentLevel(Enchantment.INFINITY) > 0 && consumed.getType() == Material.ARROW)
                         return;
