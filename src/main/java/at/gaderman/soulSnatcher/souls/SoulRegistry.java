@@ -130,7 +130,13 @@ public class SoulRegistry {
     }
 
     public Optional<SoulType> getSoul(EntityType entityType) {
-        return soulRegistry.values().stream().filter(soul -> soul.entityType().equals(entityType)).findFirst();
+        return soulRegistry.values().stream().filter(soul -> {
+            if(soul.entityType().equals(entityType)) return true;
+            if(soul instanceof AdditionalSoulSourceHolder addHolder)
+                return addHolder.additionalSoulSources().stream().anyMatch(type -> type.equals(entityType));
+
+            return false;
+        }).findFirst();
     }
 
     public Map<String, SoulType> soulRegistryMap() {
