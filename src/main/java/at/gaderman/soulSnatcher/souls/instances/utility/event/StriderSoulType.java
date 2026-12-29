@@ -8,6 +8,7 @@ import at.gaderman.soulSnatcher.souls.config.ConfigHoldingSoulType;
 import at.gaderman.soulSnatcher.souls.instances.SoulCategory;
 import at.gaderman.soulSnatcher.souls.triggers.damage.OnDamageReceivedTrigger;
 import com.google.auto.service.AutoService;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -82,10 +83,12 @@ public class StriderSoulType extends ConfigHoldingSoulType {
 
     public static class StriderSoulInstance extends SoulInstance<StriderSoulType> implements OnDamageReceivedTrigger {
 
+        private final ScheduledTask runLavaTask;
+
         protected StriderSoulInstance(LivingEntity carrier, StriderSoulType soulType) {
             super(carrier, soulType);
 
-            carrier.getScheduler().runAtFixedRate(SoulSnatcher.getPlugin(), _ -> {
+            runLavaTask = carrier.getScheduler().runAtFixedRate(SoulSnatcher.getPlugin(), _ -> {
                 if (carrier.isSneaking())
                     return;
 
@@ -138,6 +141,14 @@ public class StriderSoulType extends ConfigHoldingSoulType {
         @Override
         public int damageReceivedPriority() {
             return OnDamageReceivedTrigger.FIRST_PRIORITY;
+        }
+
+        @Override
+        protected void cleanUp() {
+            super.cleanUp();
+
+            if(runLavaTask != null)
+                runLavaTask.cancel();
         }
     }
 }
