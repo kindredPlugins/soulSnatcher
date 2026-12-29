@@ -71,9 +71,9 @@ public class VindicatorSoulType extends ConfigHoldingSoulType {
                         .append(Component.text("sprinting ", NamedTextColor.GREEN))
                         .append(Component.text("while in combat ", NamedTextColor.WHITE)),
                 Component.text("gain ")
-                        .append(Component.text("+" + wrapPlaceholder(MOVE_BONUS_CONFIG_ID) + "% Movement Speed", NamedTextColor.AQUA)),
+                        .append(Component.text("+" + wrapPlaceholder(MOVE_BONUS_CONFIG_ID) + "% Movement Speed", NamedTextColor.BLUE)),
                 Component.text("and ")
-                        .append(Component.text("+" + wrapPlaceholder(ATSP_BONUS_CONFIG_ID) + "% Attack Speed", NamedTextColor.AQUA))
+                        .append(Component.text("+" + wrapPlaceholder(ATSP_BONUS_CONFIG_ID) + "% Attack Speed", NamedTextColor.BLUE))
                         .append(Component.text(".", NamedTextColor.WHITE))
         );
     }

@@ -69,8 +69,10 @@ public class SquidSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("When damaged applies ")
                         .append(Component.text("ink ", TextColor.color(0x1E2324)))
-                        .append(Component.text("onto nearby")),
-                Component.text("enemies causing blindness and follow range loss.")
+                        .append(Component.text("onto")),
+                Component.text("nearby enemies causing"),
+                Component.text("blindness and loss of"),
+                Component.text("follow range")
         );
     }
 

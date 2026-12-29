@@ -66,7 +66,7 @@ public class HuskSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Any melee hit will steal "),
                 Component.text("exhaustion ", TextColor.color(0xc9ad70))
-                        .append(Component.text("from the target.")),
+                        .append(Component.text("from the target.", NamedTextColor.WHITE)),
                 Component.text("(Mobs lose portions of movement speed)", NamedTextColor.GRAY)
         );
     }

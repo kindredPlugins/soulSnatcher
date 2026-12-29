@@ -61,9 +61,10 @@ public class EvokerSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When dealing damage will summon a line of"),
-                Component.text("evoker fangs ", NamedTextColor.GREEN)
-                        .append(Component.text("every ", NamedTextColor.WHITE))
+                Component.text("When dealing damage will summon"),
+                Component.text("a line of ")
+                        .append(Component.text("evoker fangs ", NamedTextColor.GREEN)),
+                Component.text("every ", NamedTextColor.WHITE)
                         .append(Component.text(wrapPlaceholder(SUMMON_COOLDOWN_CONFIG_ID) + "s", NamedTextColor.AQUA))
                         .append(Component.text(".", NamedTextColor.WHITE))
         );
@@ -96,8 +97,8 @@ public class EvokerSoulType extends ConfigHoldingSoulType {
 
         @Override
         public void onDamageDealt(LivingEntity carrier, LivingEntity target, EntityDamageByEntityEvent event) {
-            if(event.getDamager() instanceof EvokerFangs) {
-                if(!combatTargets.contains(target))
+            if (event.getDamager() instanceof EvokerFangs) {
+                if (!combatTargets.contains(target))
                     event.setCancelled(true);
 
                 return;
@@ -106,7 +107,7 @@ public class EvokerSoulType extends ConfigHoldingSoulType {
             //overrides TargetTracker!!!
             addCombatTarget(target);
 
-            if(lastFangAttack > System.currentTimeMillis() - soulType().fangsCooldown.cached())
+            if (lastFangAttack > System.currentTimeMillis() - soulType().fangsCooldown.cached())
                 return;
 
             lastFangAttack = System.currentTimeMillis();

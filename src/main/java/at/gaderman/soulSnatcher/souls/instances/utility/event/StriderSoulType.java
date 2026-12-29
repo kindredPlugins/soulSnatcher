@@ -60,7 +60,10 @@ public class StriderSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-            Component.text("Gain the ability to walk and jump on lava."),
+                Component.text("Gain the ability to walk and"),
+                Component.text("jump on ")
+                        .append(Component.text("lava", NamedTextColor.DARK_RED))
+                        .append(Component.text(".")),
                 Component.text("(Comes with lava resistance)", NamedTextColor.GRAY)
         );
     }
@@ -83,26 +86,26 @@ public class StriderSoulType extends ConfigHoldingSoulType {
             super(carrier, soulType);
 
             carrier.getScheduler().runAtFixedRate(SoulSnatcher.getPlugin(), _ -> {
-                if(carrier.isSneaking())
+                if (carrier.isSneaking())
                     return;
 
                 Location location = carrier.getLocation();
 
-                if(location.getBlock().getType() != Material.LAVA)
+                if (location.getBlock().getType() != Material.LAVA)
                     return;
 
                 carrier.setVelocity(carrier.getVelocity().setY(0.1));
 
-                if(carrier instanceof Player player){
+                if (carrier instanceof Player player) {
                     Input input = player.getCurrentInput();
 
-                    if(input.isForward())
+                    if (input.isForward())
                         player.setVelocity(player.getVelocity().add(player.getLocation().getDirection().multiply(0.1)));
 
-                    else if(input.isBackward())
+                    else if (input.isBackward())
                         player.setVelocity(player.getVelocity().add(player.getLocation().getDirection().multiply(-0.1)));
 
-                    if(input.isJump())
+                    if (input.isJump())
                         player.setVelocity(player.getVelocity().add(new Vector(0, 0.35, 0)));
                 }
 
@@ -113,7 +116,7 @@ public class StriderSoulType extends ConfigHoldingSoulType {
                         .speed(0)
                         .spawn();
 
-                if(Bukkit.getCurrentTick() % 5 == 0)
+                if (Bukkit.getCurrentTick() % 5 == 0)
                     carrier.getWorld().playSound(carrier.getLocation(), Sound.ENTITY_STRIDER_STEP_LAVA, 1f, 1f);
             }, null, 1, 1);
         }
@@ -121,7 +124,7 @@ public class StriderSoulType extends ConfigHoldingSoulType {
 
         @Override
         public void onDamageReceived(LivingEntity carrier, EntityDamageEvent event) {
-            if(event.getCause() == EntityDamageEvent.DamageCause.LAVA) {
+            if (event.getCause() == EntityDamageEvent.DamageCause.LAVA) {
                 event.setCancelled(true);
                 carrier.setFireTicks(0);
             }

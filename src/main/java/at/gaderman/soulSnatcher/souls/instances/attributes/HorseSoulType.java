@@ -66,8 +66,8 @@ public class HorseSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Rolls random movement stats."),
                 Component.text("Gain up to ")
-                        .append(Component.text(wrapPlaceholder(MAX_MOVEMENT_BONUS_CONFIG_ID) + " Speed ", NamedTextColor.GOLD))
-                        .append(Component.text("and ", NamedTextColor.WHITE))
+                        .append(Component.text(wrapPlaceholder(MAX_MOVEMENT_BONUS_CONFIG_ID) + " Movement Speed ", NamedTextColor.GOLD)),
+                Component.text("and ", NamedTextColor.WHITE)
                         .append(Component.text(wrapPlaceholder(MAX_JUMP_BONUS_CONFIG_ID) + " Jump Strength", NamedTextColor.GOLD))
                         .append(Component.text(".", NamedTextColor.WHITE))
         );

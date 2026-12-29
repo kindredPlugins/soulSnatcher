@@ -60,10 +60,12 @@ public class CowSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When being affected by a ")
-                        .append(Component.text("negative ", NamedTextColor.RED))
-                        .append(Component.text("effect")),
-                Component.text("automatically cleanse them after a short delay.")
+                Component.text("When being affected by a "),
+                Component.text("negative ", NamedTextColor.RED)
+                        .append(Component.text("effect, automatically", NamedTextColor.WHITE)),
+                Component.text("cleanse them after a "),
+                Component.text(wrapPlaceholder(MILK_DELAY_TICKS_CONFIG_ID) + "s ", NamedTextColor.YELLOW)
+                        .append(Component.text("delay.", NamedTextColor.WHITE))
         );
     }
 

@@ -65,11 +65,14 @@ public class DrownedSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("Boosts water movement and oxygen by default."),
-                Component.text("When entering water, enter a ")
-                        .append(Component.text("Water State", TextColor.color(0x5e6e92))),
-                Component.text("which grants additional movement speed and adds "),
-                Component.text("+" + wrapPlaceholder(WATER_DAMAGE_BONUS_CONFIG_ID), NamedTextColor.GOLD)
-                        .append(Component.text(" to melee and trident attacks.", NamedTextColor.WHITE))
+                Component.text("When entering water, enter a "),
+                Component.text("Water State ", TextColor.color(0x5e6e92))
+                        .append(Component.text("which grants ", NamedTextColor.WHITE)),
+                Component.text("+" + wrapPlaceholder(WATER_MOVEMENT_BOOST_CONFIG_ID) + "% Movement speed", NamedTextColor.BLUE),
+                Component.text("and ")
+                        .append(Component.text("+" + wrapPlaceholder(WATER_DAMAGE_BONUS_CONFIG_ID), NamedTextColor.GOLD))
+                        .append(Component.text(" damage to melee", NamedTextColor.WHITE)),
+                Component.text("and ranged trident attacks.")
         );
     }
 
@@ -84,7 +87,7 @@ public class DrownedSoulType extends ConfigHoldingSoulType {
 
     private final ConfigOption<Integer> enterWaterTicks = configOption(ENTER_WATER_TICKS_CONFIG_ID, 20, FileConfiguration::getInt, value -> Math.max(value, 0));
     private final ConfigOption<Integer> exitWaterTicks = configOption(EXIT_WATER_TICKS_CONFIG_ID, 40, FileConfiguration::getInt, value -> Math.max(value, 0));
-    private final ConfigOption<Double> waterMovementBoost = configOption(WATER_MOVEMENT_BOOST_CONFIG_ID, 0.15, FileConfiguration::getDouble);
+    private final ConfigOption<Double> waterMovementBoost = configOption(WATER_MOVEMENT_BOOST_CONFIG_ID, 0.15, FileConfiguration::getDouble, value -> value, this::toPercentageString);
     private final ConfigOption<Double> waterDamageBonus = configOption(WATER_DAMAGE_BONUS_CONFIG_ID, 3.0, FileConfiguration::getDouble, value -> Math.max(value, 0));
     private final ConfigOption<Double> oxygenBonus = configOption(OXYGEN_BONUS_CONFIG_ID, 6.0, FileConfiguration::getDouble, value -> Math.max(value, 0));
     private final ConfigOption<Double> waterEfficiency = configOption(WATER_EFFICIENCY_CONFIG_ID, 1.0, FileConfiguration::getDouble, value -> Math.max(value, 0));

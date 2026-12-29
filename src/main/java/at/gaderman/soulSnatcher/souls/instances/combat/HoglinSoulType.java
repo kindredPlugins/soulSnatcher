@@ -65,10 +65,12 @@ public class HoglinSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text(wrapPlaceholder(DAMAGE_PRESERVE_CONFIG_ID) + "% ", NamedTextColor.RED)
-                        .append(Component.text("of damage taken from players/mobs is", NamedTextColor.WHITE)),
-                Component.text("split into ", NamedTextColor.WHITE)
-                        .append(Component.text(wrapPlaceholder(BUFFER_SPLIT_CONFIG_ID), NamedTextColor.GOLD))
-                        .append(Component.text(" portions taken in short intervals.", NamedTextColor.WHITE))
+                        .append(Component.text("of damage taken from", NamedTextColor.WHITE)),
+                Component.text("players/mobs is split into ", NamedTextColor.WHITE),
+                Component.text(wrapPlaceholder(BUFFER_SPLIT_CONFIG_ID), NamedTextColor.GOLD)
+                        .append(Component.text(" portions taken in ", NamedTextColor.WHITE))
+                        .append(Component.text(wrapPlaceholder(BUFFER_INTERVAL_CONFIG_ID) + "s ", NamedTextColor.YELLOW))
+                        .append(Component.text("intervals.", NamedTextColor.WHITE))
         );
     }
 

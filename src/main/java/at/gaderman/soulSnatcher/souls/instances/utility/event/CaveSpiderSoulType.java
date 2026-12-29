@@ -64,16 +64,16 @@ public class CaveSpiderSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("When ")
                         .append(Component.text("sneaking ", NamedTextColor.GOLD))
-                        .append(Component.text("your model size will")),
-                Component.text("reduced to ")
-                        .append(Component.text(wrapPlaceholder(SHRINK_SIZE_CONFIG_ID), NamedTextColor.RED))
+                        .append(Component.text("your model size")),
+                Component.text("will reduced to ")
+                        .append(Component.text(wrapPlaceholder(SHRINK_SIZE_CONFIG_ID) + "%", NamedTextColor.RED))
                         .append(Component.text("."))
         );
     }
 
     private static final String SHRINK_SIZE_CONFIG_ID = "shrink_size";
 
-    private final ConfigOption<Double> shrinkSize = configOption(SHRINK_SIZE_CONFIG_ID, 0.5, FileConfiguration::getDouble, value -> Math.clamp(value, 0.25, 0.9));
+    private final ConfigOption<Double> shrinkSize = configOption(SHRINK_SIZE_CONFIG_ID, 0.5, FileConfiguration::getDouble, value -> Math.clamp(value, 0.25, 0.9), this::toPercentageString);
 
     @Override
     public Map<String, String> extraConfigPathCommentMap() {

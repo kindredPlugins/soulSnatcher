@@ -66,9 +66,10 @@ public class GoatSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("When ")
                         .append(Component.text("sprint attacking ", NamedTextColor.GOLD))
-                        .append(Component.text("perform a")),
-                Component.text("ram through the opponent dealing"),
-                Component.text("large knockback and more damage.")
+                        .append(Component.text("perform")),
+                Component.text("a ram through the opponent"),
+                Component.text("dealing large knockback and"),
+                Component.text("increased damage.")
         );
     }
 

@@ -62,9 +62,12 @@ public class SheepSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When being hit reduce damage by"),
-                Component.text(wrapPlaceholder(ABSORPTION_AMOUNT_CONFIG_ID) + "% ", NamedTextColor.GOLD)
-                        .append(Component.text("every " + wrapPlaceholder(ABSORB_COOLDOWN_CONFIG_ID) + "s.", NamedTextColor.WHITE))
+                Component.text("When being hit reduce damage"),
+                Component.text("by ")
+                        .append(Component.text(wrapPlaceholder(ABSORPTION_AMOUNT_CONFIG_ID) + "% ", NamedTextColor.GOLD))
+                        .append(Component.text("every "))
+                        .append(Component.text( wrapPlaceholder(ABSORB_COOLDOWN_CONFIG_ID) + "s", NamedTextColor.YELLOW))
+                        .append(Component.text("."))
         );
     }
 

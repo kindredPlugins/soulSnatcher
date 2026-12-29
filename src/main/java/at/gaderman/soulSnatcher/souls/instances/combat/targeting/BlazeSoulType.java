@@ -65,11 +65,14 @@ public class BlazeSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When engaging in combat activate ")
+                Component.text("When engaging in combat"),
+                Component.text("activates ")
                         .append(Component.text("Aura", NamedTextColor.GOLD))
-                        .append(Component.text(".", NamedTextColor.WHITE)),
-                Component.text("Enemies who enter your close proximity"),
-                Component.text("will be struck down.")
+                        .append(Component.text(". Enemies who")),
+                Component.text("enter your close proximity"),
+                Component.text("will be struck for ")
+                        .append(Component.text(wrapPlaceholder(AURA_DAMAGE_CONFIG_ID), NamedTextColor.RED))
+                        .append(Component.text(" damage."))
         );
     }
 
@@ -176,7 +179,7 @@ public class BlazeSoulType extends ConfigHoldingSoulType {
             }, null, 1, 1);
         }
 
-        void extinguish () {
+        void extinguish() {
             LivingEntity carrier = carrier();
 
             combatTargets.clear();
@@ -184,7 +187,7 @@ public class BlazeSoulType extends ConfigHoldingSoulType {
                     30, 0.5, 0.5, 0.5, 0.1);
             carrier.getWorld().playSound(carrier.getLocation(), Sound.BLOCK_FIRE_EXTINGUISH, 0.4f, 0.2f);
 
-            if(auraTask != null){
+            if (auraTask != null) {
                 auraTask.cancel();
                 auraTask = null;
             }

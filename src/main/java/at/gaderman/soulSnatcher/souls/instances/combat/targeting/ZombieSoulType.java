@@ -77,8 +77,9 @@ public class ZombieSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("When being hit summons a ")
-                        .append(Component.text("reinforcement zombie", NamedTextColor.AQUA)),
-                Component.text("nearby who will aid you in combat."),
+                        .append(Component.text("reinforcement zombie ", NamedTextColor.AQUA))
+                        .append(Component.text("nearby")),
+                Component.text("who will aid you in combat."),
                 Component.text("(Max " + wrapPlaceholder(MAX_REINFORCEMENTS_CONFIG_ID) + ")", NamedTextColor.GRAY)
         );
     }

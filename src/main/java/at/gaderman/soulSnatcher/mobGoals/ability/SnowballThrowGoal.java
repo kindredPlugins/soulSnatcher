@@ -30,6 +30,6 @@ public class SnowballThrowGoal extends SoulAbilityGoal {
     public void start() {
         super.start();
         mob.launchProjectile(Snowball.class);
-        mob.getWorld().playSound(mob.getEyeLocation(), Sound.ENTITY_SNOWBALL_THROW, 1f, 1f);
+        mob.getWorld().playSound(mob.getEyeLocation(), Sound.ENTITY_SNOWBALL_THROW, 1f, 0.5f);
     }
 }

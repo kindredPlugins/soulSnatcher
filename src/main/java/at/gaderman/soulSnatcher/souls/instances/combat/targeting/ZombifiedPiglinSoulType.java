@@ -61,12 +61,12 @@ public class ZombifiedPiglinSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("When engaging in combat ")
-                        .append(Component.text("mark ", NamedTextColor.DARK_RED))
-                        .append(Component.text("a target", NamedTextColor.WHITE)),
-                Component.text("and gain ")
-                        .append(Component.text("+" + wrapPlaceholder(ENGAGE_BOOST_CONFIG_ID) + "% Movement Speed", NamedTextColor.AQUA))
+                        .append(Component.text("mark ", NamedTextColor.DARK_RED)),
+                Component.text("a target and gain "),
+                Component.text("+" + wrapPlaceholder(ENGAGE_BOOST_CONFIG_ID) + "% Movement Speed", NamedTextColor.BLUE)
                         .append(Component.text(".", NamedTextColor.WHITE)),
-                Component.text("Mark automatically jumps to the next target on death", NamedTextColor.GRAY)
+                Component.text("(Mark automatically jumps to the", NamedTextColor.GRAY),
+                Component.text("next target on death)", NamedTextColor.GRAY)
         );
     }
 

@@ -70,13 +70,14 @@ public class EnderDragonSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("When gaining enough ")
-                        .append(Component.text("elytra momentum ", NamedTextColor.AQUA)),
-                Component.text("enter ")
-                        .append(MiniMessage.miniMessage().deserialize("<gradient:dark_aqua:aqua>Dragon Flight"))
-                        .append(Component.text(" which boosts your", NamedTextColor.WHITE)),
-                Component.text("elytra fly speed and reduces friction."),
-                Component.text("Flying through mobs damages and"),
-                Component.text("knocks them away.")
+                        .append(Component.text("elytra", NamedTextColor.AQUA)),
+                Component.text("momentum ", NamedTextColor.AQUA)
+                        .append(Component.text("enter ", NamedTextColor.WHITE))
+                        .append(MiniMessage.miniMessage().deserialize("<gradient:dark_aqua:aqua>Dragon Flight")),
+                Component.text("which boosts your elytra fly"),
+                Component.text("speed and reduces friction."),
+                Component.text("Flying through mobs damages"),
+                Component.text("and knocks them away.")
         );
     }
 

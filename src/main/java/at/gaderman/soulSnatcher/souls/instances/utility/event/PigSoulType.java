@@ -67,8 +67,8 @@ public class PigSoulType extends ConfigHoldingSoulType {
                 Component.keybind("key.sneak", NamedTextColor.GOLD)
                         .append(Component.text(" + "))
                         .append(Component.keybind("key.use", NamedTextColor.GOLD))
-                        .append(Component.text(" an entity to", NamedTextColor.WHITE)),
-                Component.text("saddle them up on yourself."),
+                        .append(Component.text(" an entity", NamedTextColor.WHITE)),
+                Component.text("to saddle them up on yourself."),
                 Component.text("(Hold ", NamedTextColor.GRAY)
                         .append(Component.keybind("key.sneak"))
                         .append(Component.text(" to drop them)"))

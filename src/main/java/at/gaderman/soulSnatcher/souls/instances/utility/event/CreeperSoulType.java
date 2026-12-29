@@ -59,7 +59,8 @@ public class CreeperSoulType extends SoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("Mobs sight on you is reduced by ")
+                Component.text("Mobs sight on you is"),
+                Component.text("reduced by ")
                         .append(Component.text("50%", NamedTextColor.GOLD))
                         .append(Component.text(".", NamedTextColor.WHITE))
         );

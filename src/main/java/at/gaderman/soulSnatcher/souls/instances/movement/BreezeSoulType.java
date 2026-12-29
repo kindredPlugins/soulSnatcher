@@ -66,10 +66,11 @@ public class BreezeSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Sprint", NamedTextColor.GOLD)
                         .append(Component.text(" + Jump "))
-                        .append(Component.text("while looking down to", NamedTextColor.WHITE)),
-                Component.text("shoot a wind charge under your feet."),
-                Component.text( wrapPlaceholder(JUMP_COOLDOWN_CONFIG_ID) + "s ", NamedTextColor.AQUA)
-                        .append(Component.text("after hitting ground resets.", NamedTextColor.WHITE))
+                        .append(Component.text("while looking down", NamedTextColor.WHITE)),
+                Component.text("to shoot a wind charge under"),
+                Component.text("your feet. Resets ")
+                        .append(Component.text(wrapPlaceholder(JUMP_COOLDOWN_CONFIG_ID) + "s ", NamedTextColor.AQUA)),
+                Component.text("after hitting ground.", NamedTextColor.WHITE)
         );
     }
 
@@ -138,7 +139,7 @@ public class BreezeSoulType extends ConfigHoldingSoulType {
 
         @Override
         public void onDamageReceived(LivingEntity carrier, EntityDamageEvent event) {
-            if(carrier instanceof Mob && event.getCause() == EntityDamageEvent.DamageCause.FALL)
+            if (carrier instanceof Mob && event.getCause() == EntityDamageEvent.DamageCause.FALL)
                 event.setCancelled(true);
         }
 
@@ -151,7 +152,7 @@ public class BreezeSoulType extends ConfigHoldingSoulType {
         protected void cleanUp() {
             super.cleanUp();
 
-            if(recoverJumpTask != null)
+            if (recoverJumpTask != null)
                 recoverJumpTask.cancel();
         }
     }

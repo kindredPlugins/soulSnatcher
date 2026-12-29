@@ -102,7 +102,7 @@ public class SnowGolemSoulType extends ConfigHoldingSoulType {
             event.setCancelled(true);
             launchesCustom = true;
             player.launchProjectile(Snowball.class);
-            player.getWorld().playSound(player.getEyeLocation(), Sound.ENTITY_SNOWBALL_THROW, 1f, 1f);
+            player.getWorld().playSound(player.getEyeLocation(), Sound.ENTITY_SNOWBALL_THROW, 1f, 0.5f);
             player.setCooldown(Material.SNOWBALL, soulType().snowBallCooldown.cached());
             launchesCustom = false;
         }

@@ -65,7 +65,9 @@ public class SpiderSoulType extends ConfigHoldingSoulType {
                         .append(Component.text("to spider dash.", NamedTextColor.WHITE)),
                 Component.text("Will leap you forward a large"),
                 Component.text("horizontal distance ", NamedTextColor.AQUA)
-                        .append(Component.text("on a short cooldown.", NamedTextColor.WHITE))
+                        .append(Component.text("on a ", NamedTextColor.WHITE))
+                        .append(Component.text(wrapPlaceholder(JUMP_COOLDOWN_CONFIG_ID) + "s", NamedTextColor.YELLOW)),
+                Component.text("cooldown.")
         );
     }
 

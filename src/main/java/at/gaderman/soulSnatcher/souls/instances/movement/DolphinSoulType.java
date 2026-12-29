@@ -64,10 +64,12 @@ public class DolphinSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("While swimming gain ")
-                        .append(Component.text("Dolphins Grace", NamedTextColor.AQUA))
-                        .append(Component.text(".", NamedTextColor.WHITE)),
-                Component.text("Swimming to the water surface makes you"),
-                Component.text("dolphin dash ahead.")
+                        .append(Component.text("Dolphins", NamedTextColor.AQUA)),
+                Component.text("Grace", NamedTextColor.AQUA)
+                        .append(Component.text(". Swimming to the surface", NamedTextColor.WHITE)),
+                Component.text("makes you ")
+                        .append(Component.text("dolphin dash ", NamedTextColor.BLUE))
+                        .append(Component.text("ahead."))
         );
     }
 
@@ -93,20 +95,20 @@ public class DolphinSoulType extends ConfigHoldingSoulType {
         protected DolphinSoulInstance(LivingEntity carrier, DolphinSoulType soulType) {
             super(carrier, soulType);
 
-            if(carrier instanceof Mob mob)
+            if (carrier instanceof Mob mob)
                 Bukkit.getMobGoals().addGoal(mob, 0, new WaterMovementGoal(mob));
         }
 
         @Override
         public void onSwimToggle(LivingEntity carrier, EntityToggleSwimEvent event) {
-            if(!(carrier instanceof Player)) return;
+            if (!(carrier instanceof Player)) return;
 
-            if(event.isSwimming()) {
+            if (event.isSwimming()) {
                 carrier.addPotionEffect(new PotionEffect(PotionEffectType.DOLPHINS_GRACE, PotionEffect.INFINITE_DURATION, 1, false));
                 carrier.getWorld().playSound(carrier.getLocation(), Sound.ENTITY_DOLPHIN_PLAY, 1f, 1.2f);
                 carrier.getWorld().spawnParticle(Particle.BUBBLE, carrier.getLocation(), 100);
-            }else {
-                if(!carrier.isUnderWater()){
+            } else {
+                if (!carrier.isUnderWater()) {
                     doDolphinJump(carrier, carrier.getLocation().getDirection(), soulType().jumpMultiplier.cached(), soulType().jumpY.cached());
                 }
 
@@ -114,7 +116,7 @@ public class DolphinSoulType extends ConfigHoldingSoulType {
             }
         }
 
-        public static void doDolphinJump(LivingEntity entity, Vector jumpDirection, double multiplier, double y){
+        public static void doDolphinJump(LivingEntity entity, Vector jumpDirection, double multiplier, double y) {
             entity.getWorld().spawnParticle(Particle.BUBBLE_COLUMN_UP, entity.getLocation(), 100, 0.5, 0, 0.5, 0.2);
             entity.getWorld().spawnParticle(Particle.SPLASH, entity.getLocation(), 100, 0.5, 0.5, 0.5, 1);
             entity.getWorld().playSound(entity.getLocation(), Sound.AMBIENT_UNDERWATER_EXIT, 2f, 2f);

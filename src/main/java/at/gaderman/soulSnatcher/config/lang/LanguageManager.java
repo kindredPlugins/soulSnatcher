@@ -15,19 +15,22 @@ public class LanguageManager {
 
     private static LanguageManager instance;
 
-    private LanguageManager() {
-        setUp();
-    }
-
     public static LanguageManager getInstance() {
         if (instance == null) instance = new LanguageManager();
         return instance;
     }
 
+    private static final int VERSION = 2;
+
     private final Map<String, List<Component>> translationKeyMap = new HashMap<>();
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     private static boolean registered;
+    public static boolean upToDate;
+
+    private LanguageManager() {
+        setUp();
+    }
 
     public static boolean isRegistered() {
         return registered;
@@ -49,6 +52,9 @@ public class LanguageManager {
             SoulSnatcher.getPlugin().getLogger().warning("Language file not found! Creating default one...");
 
         YamlConfiguration config = create ? new YamlConfiguration() : YamlConfiguration.loadConfiguration(langFile);
+
+        int oldVersion = config.getInt("version", 1);
+        upToDate = (oldVersion == VERSION);
 
         List<LanguageKeyHolder> keyHolders = new ArrayList<>();
 

@@ -66,8 +66,9 @@ public class RabbitSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Consecutive ")
                         .append(Component.text("sprint jumps ", NamedTextColor.GOLD))
-                        .append(Component.text(" will get")),
-                Component.text("increasingly more horizontal force.")
+                        .append(Component.text("will")),
+                Component.text("get increasingly more"),
+                Component.text("horizontal force.")
         );
     }
 

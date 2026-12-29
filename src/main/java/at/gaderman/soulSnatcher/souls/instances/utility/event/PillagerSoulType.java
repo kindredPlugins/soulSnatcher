@@ -65,12 +65,11 @@ public class PillagerSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Gain a ")
                         .append(Component.text(wrapPlaceholder(EXTRA_LOOT_CHANCE_CONFIG_ID) + "% ", NamedTextColor.GREEN))
-                        .append(Component.text("chance for mobs to", NamedTextColor.WHITE)),
-                Component.text("drop an extra item.")
+                        .append(Component.text("chance for mobs", NamedTextColor.WHITE)),
+                Component.text("to drop an extra item.")
         );
     }
 
-    //TODO: Evokers should not get armor, this makes raid farms kind of awful
     @Override
     public boolean isInvalidInfusionTarget(LivingEntity entity) {
         return super.isInvalidInfusionTarget(entity) || (!(entity instanceof Zombie) && !(entity instanceof Skeleton)

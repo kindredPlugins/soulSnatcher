@@ -63,12 +63,12 @@ public class PhantomSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("While falling downwards, hold ")
-                        .append(Component.keybind("key.sneak", NamedTextColor.GOLD)),
-                Component.text("to begin ")
-                        .append(Component.text("gliding ", NamedTextColor.AQUA))
-                        .append(Component.text("downwards, steadily", NamedTextColor.WHITE)),
-                Component.text("reducing your downwards momentum.")
+                Component.text("While falling downwards, hold "),
+                Component.keybind("key.sneak", NamedTextColor.GOLD)
+                        .append(Component.text(" to begin ", NamedTextColor.WHITE))
+                        .append(Component.text("gliding ", NamedTextColor.AQUA)),
+                Component.text("downwards, steadily reducing", NamedTextColor.WHITE),
+                Component.text("your downwards momentum.")
         );
     }
 

@@ -62,9 +62,11 @@ public class RavagerSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When taking melee damage unleash a ")
-                        .append(Component.text("roar", NamedTextColor.GOLD)),
-                Component.text("which knocks nearby enemies away.")
+                Component.text("When taking melee damage"),
+                Component.text("unleash a ")
+                        .append(Component.text("roar ", NamedTextColor.GOLD))
+                        .append(Component.text("which knocks")),
+                Component.text("nearby entities away.")
         );
     }
 

@@ -58,10 +58,12 @@ public class AllaySoulType extends SoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When holding an item, all nearby items "),
-                Component.text("of the same sort will be ")
+                Component.text("When holding an item, all nearby"),
+                Component.text("items of the same sort will"),
+                Component.text("be ")
                         .append(Component.text("pulled ", NamedTextColor.GREEN))
-                        .append(Component.text("towards you.", NamedTextColor.WHITE))
+                        .append(Component.text("towards you.", NamedTextColor.WHITE)),
+                Component.text("(Your thrown items are ignored)", NamedTextColor.GRAY)
         );
     }
 

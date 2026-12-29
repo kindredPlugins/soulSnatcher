@@ -7,6 +7,7 @@ import at.gaderman.soulSnatcher.souls.instances.SoulCategory;
 import at.gaderman.soulSnatcher.souls.triggers.damage.OnDamageReceivedTrigger;
 import com.google.auto.service.AutoService;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
@@ -55,6 +56,10 @@ public class LlamaSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
+                Component.text("When attacked, ")
+                        .append(Component.text("spit ", NamedTextColor.AQUA))
+                        .append(Component.text("back")),
+                Component.text("onto the attacker.")
         );
     }
 

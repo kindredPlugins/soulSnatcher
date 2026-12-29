@@ -66,11 +66,12 @@ public class GuardianSoulType extends ConfigHoldingSoulType {
     public @NotNull List<Component> defaultDescription() {
         return List.of(
                 Component.text("When not attacking for ")
-                        .append(Component.text(wrapPlaceholder(CHARGE_BUFFER_CONFIG_ID) + "s ", NamedTextColor.AQUA))
-                        .append(Component.text("slowly")),
-                Component.text("charge up the next melee attack to deal"),
+                        .append(Component.text(wrapPlaceholder(CHARGE_BUFFER_CONFIG_ID) + "s", NamedTextColor.AQUA))
+                        .append(Component.text(",")),
+                Component.text("slowly charge up the next melee"),
+                Component.text("attack to deal up to"),
                 Component.text("+" + wrapPlaceholder(MAX_CHARGE_CONFIG_ID) + "% ", NamedTextColor.GOLD)
-                        .append(Component.text("more damage when fully charged.", NamedTextColor.WHITE))
+                        .append(Component.text("damage on full charge.", NamedTextColor.WHITE))
         );
     }
 

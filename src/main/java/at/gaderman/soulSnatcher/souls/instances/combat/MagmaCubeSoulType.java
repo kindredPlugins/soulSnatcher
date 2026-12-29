@@ -60,9 +60,9 @@ public class MagmaCubeSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When damaged by fire or lava ")
-                        .append(Component.text("resist ", NamedTextColor.GOLD)),
-                Component.text("and heal by ")
+                Component.text("When damaged by fire or lava "),
+                Component.text("resist ", NamedTextColor.GOLD)
+                        .append(Component.text("and heal by ", NamedTextColor.WHITE))
                         .append(Component.text(wrapPlaceholder(HEAL_AMOUNT_CONFIG_ID), NamedTextColor.GREEN))
                         .append(Component.text("❤", NamedTextColor.RED))
                         .append(Component.text(".", NamedTextColor.WHITE))
@@ -129,7 +129,8 @@ public class MagmaCubeSoulType extends ConfigHoldingSoulType {
         }
 
         @Override
-        public void onBeingTargeted(LivingEntity carrier, LivingEntity entity, EntityTargetLivingEntityEvent event) {}
+        public void onBeingTargeted(LivingEntity carrier, LivingEntity entity, EntityTargetLivingEntityEvent event) {
+        }
 
         @Override
         public void onCarrierTarget(LivingEntity carrier, LivingEntity target, EntityTargetLivingEntityEvent event) {

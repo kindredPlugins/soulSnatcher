@@ -68,10 +68,14 @@ public class WitchSoulType extends ConfigHoldingSoulType {
     @Override
     public @NotNull List<Component> defaultDescription() {
         return List.of(
-                Component.text("When drinking potions they go on cooldown"),
-                Component.text("instead of being consumed."),
-                Component.text("Gain ")
-                        .append(Component.text(wrapPlaceholder(MAGIC_DAMAGE_MULTIPLIER_CONFIG_ID) + "% Magic Damage Reduction", NamedTextColor.DARK_PURPLE))
+                Component.text("When drinking potions they"),
+                Component.text("go on ")
+                        .append(Component.text("cooldown ", NamedTextColor.AQUA))
+                        .append(Component.text("instead of")),
+                Component.text("being consumed."),
+                Component.text("Also gain ")
+                        .append(Component.text(wrapPlaceholder(MAGIC_DAMAGE_MULTIPLIER_CONFIG_ID) + "% Magic Damage", NamedTextColor.DARK_PURPLE)),
+                Component.text("Reduction", NamedTextColor.DARK_PURPLE)
                         .append(Component.text(".", NamedTextColor.WHITE))
         );
     }
@@ -100,8 +104,8 @@ public class WitchSoulType extends ConfigHoldingSoulType {
             if (carrier instanceof Mob mob)
                 Bukkit.getMobGoals().addGoal(mob, 0, new WitchDrinkGoal(mob));
 
-            if(carrier instanceof Player player){
-                if(remaining_cooldowns.containsKey(player.getUniqueId())){
+            if (carrier instanceof Player player) {
+                if (remaining_cooldowns.containsKey(player.getUniqueId())) {
                     remaining_cooldowns.get(player.getUniqueId()).forEach((key, cooldown) -> {
                         player.setCooldown(key, cooldown);
                         activeCooldownKeys.add(key);
@@ -161,12 +165,12 @@ public class WitchSoulType extends ConfigHoldingSoulType {
 
         @Override
         protected void cleanUp() {
-            if(carrier() instanceof Player player) {
+            if (carrier() instanceof Player player) {
                 Map<Key, Integer> remainingCooldowns = remaining_cooldowns.getOrDefault(player.getUniqueId(), new HashMap<>());
 
                 activeCooldownKeys.forEach(key -> {
                     int cooldown = player.getCooldown(key);
-                    if(cooldown > 0)
+                    if (cooldown > 0)
                         remainingCooldowns.put(key, cooldown);
                 });
 

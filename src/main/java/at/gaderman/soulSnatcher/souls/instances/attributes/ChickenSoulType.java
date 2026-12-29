@@ -55,11 +55,16 @@ public class ChickenSoulType extends ConfigHoldingSoulType {
 
     @Override
     public @NotNull List<Component> defaultDescription() {
+        Component menuArrow = Component.text("➤ ", NamedTextColor.GRAY);
+
         return List.of(
                 Component.text("Adds various ")
-                        .append(Component.text("lightweight ", NamedTextColor.AQUA))
-                        .append(Component.text("attributes", NamedTextColor.WHITE)),
-                Component.text("like reduced gravity and fall damage.")
+                        .append(Component.text("lightweight ", NamedTextColor.AQUA)),
+                        Component.text("attributes: "),
+                menuArrow.append(Component.text(wrapPlaceholder(GRAVITY_MOD_CONFIG_ID) + " Gravity", NamedTextColor.BLUE)),
+                menuArrow.append(Component.text("+" + wrapPlaceholder(MOVEMENT_SPEED_MOD_CONFIG_ID) + " Movement Speed", NamedTextColor.BLUE)),
+                menuArrow.append(Component.text("+" + wrapPlaceholder(SAFE_FALL_DISTANCE_CONFIG_ID) + " Safe Fall Distance", NamedTextColor.BLUE)),
+                menuArrow.append(Component.text(wrapPlaceholder(FALL_DAMAGE_MULTIPLIER_CONFIG_ID) + " Fall Damage", NamedTextColor.BLUE))
         );
     }
 
@@ -71,7 +76,7 @@ public class ChickenSoulType extends ConfigHoldingSoulType {
     private static final String FALL_DAMAGE_MULTIPLIER_CONFIG_ID = "fall_damage_multiplier";
 
     private final ConfigOption<Double> gravityMod = configOption(GRAVITY_MOD_CONFIG_ID, -0.2, FileConfiguration::getDouble);
-    private final ConfigOption<Double> movementSpeedMod = configOption(MOVEMENT_SPEED_MOD_CONFIG_ID, 0.05, FileConfiguration::getDouble);
+    private final ConfigOption<Double> movementSpeedMod = configOption(MOVEMENT_SPEED_MOD_CONFIG_ID, 0.05, FileConfiguration::getDouble, value -> value, this::toPercentageString);
     private final ConfigOption<Double> safeFallDistance = configOption(SAFE_FALL_DISTANCE_CONFIG_ID, 2.0, FileConfiguration::getDouble, value -> Math.max(value, 0));
     private final ConfigOption<Double> fallDamageMultiplier = configOption(FALL_DAMAGE_MULTIPLIER_CONFIG_ID, -0.25, FileConfiguration::getDouble);
 

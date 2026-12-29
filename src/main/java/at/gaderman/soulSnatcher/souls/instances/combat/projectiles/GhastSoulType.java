@@ -66,11 +66,12 @@ public class GhastSoulType extends ConfigHoldingSoulType {
         return List.of(
                 Component.text("Every ")
                         .append(Component.text(wrapPlaceholder(GHAST_SHOT_COOLDOWN_CONFIG_ID) + "s ", NamedTextColor.AQUA))
-                        .append(Component.text("your next shot projectile")),
-                Component.text("will explode upon impact, dealing"),
-                Component.text("knockback and up to ")
-                        .append(Component.text(wrapPlaceholder(MAX_DAMAGE_CONFIG_ID) + " ", NamedTextColor.RED))
-                        .append(Component.text("AOE damage.")),
+                        .append(Component.text("your next shot")),
+                Component.text("projectile will explode upon"),
+                Component.text("impact, dealing knockback and up"),
+                Component.text("to ")
+                        .append(Component.text(wrapPlaceholder(MAX_DAMAGE_CONFIG_ID), NamedTextColor.RED))
+                        .append(Component.text(" AOE damage.", NamedTextColor.WHITE)),
                 Component.text("(Sneaking prevents activation)", NamedTextColor.GRAY)
         );
     }
@@ -114,7 +115,7 @@ public class GhastSoulType extends ConfigHoldingSoulType {
         @Override
         public void onEntityLaunchProjectile(LivingEntity carrier, Projectile projectile, ProjectileLaunchEvent event) {
             if (lastGhastShot > System.currentTimeMillis() - soulType().ghastShotCooldown.cached()) return;
-            if(carrier instanceof Player player && player.isSneaking()) return;
+            if (carrier instanceof Player player && player.isSneaking()) return;
 
             lastGhastShot = System.currentTimeMillis();
 
